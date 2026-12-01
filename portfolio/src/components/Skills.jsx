@@ -1,0 +1,6 @@
+import {Code2,Table2,Sigma,BarChart3,Database,BrainCircuit,Wrench} from 'lucide-react';const L={Code2,Table2,Sigma,BarChart3,Database,BrainCircuit,Wrench};import Section,{Reveal} from './Section.jsx';import {skills} from '../data/skills.js';
+export default function Skills(){return(<Section id="skills" eyebrow="Toolkit" title="Technical Skills">
+<p className="-mt-6 mb-10 text-sm text-muted flex flex-wrap gap-x-6 gap-y-1"><span><i className="mr-2 inline-block h-2 w-2 rounded-full bg-cyan"/>Used in projects</span><span><i className="mr-2 inline-block h-2 w-2 rounded-full bg-white/40"/>Currently learning</span></p>
+<div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{skills.map((g,i)=>{const I=L[g.icon]||L.Code2;return(<Reveal key={g.title} delay={(i%3)*.08}><div className="card h-full">
+<div className="mb-4 flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-lg bg-accent/15 text-cyan"><I size={20}/></span><h3 className="font-semibold">{g.title}</h3></div>
+<div className="flex flex-wrap gap-2">{g.used.map(s=><span key={s} className="rounded-full border border-cyan/30 bg-cyan/10 px-3 py-1 text-xs text-cyan">{s}</span>)}{g.learning.map(s=><span key={s} className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-white/70">{s}</span>)}</div></div></Reveal>)})}</div></Section>)}
